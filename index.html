@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d192a">
+<title>江榕市 · 街坊日常</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1d192a;color:#fff3d6;font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+main{max-width:980px;margin:auto;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+header,footer,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{margin:2px 0 16px}h1{font-size:clamp(20px,4vw,28px);margin:0;font-weight:750;letter-spacing:.04em}h1 span{color:#ffd073}h1 svg{width:1.25em;vertical-align:-.21em;margin-right:.32em}
+small,footer{font-size:13px;color:#c9c1d7}
+video{display:block;background:black;aspect-ratio:16/9;width:100%;max-height:84svh;border-radius:6px}
+.row{margin:13px 0 18px;flex-wrap:wrap;font-size:14px}a{color:#96e4d4;text-decoration:underline;text-underline-offset:4px;padding:4px 0}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;font-size:15px;border:1px solid #474057;min-height:48px;border-radius:6px;padding:8px 14px;background:#2b253a;color:inherit;cursor:pointer}
+time{font:600 14px/1.5 ui-monospace,monospace;color:#ffd073}button[aria-current=true]{background:#483d38;border-color:#ffd073}
+button:hover,button:focus-visible{border-color:#96e4d4}footer{margin-top:15px}#fail{color:#ffd073} @media(max-width:560px){nav{grid-template-columns:1fr}button{font-size:16px}header small{font-size:12px}video{border-radius:0;width:calc(100% + 32px);margin-left:-16px}}@media(orientation:landscape) and (max-height:540px){main{padding:0}header{display:none}video{max-height:100svh}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#eaac63" d="M9 10h3v8h-3zm-3 7h9v2H6z"/><path fill="#57ad9c" d="M6 1h8v3h3v3h2v5h-3v2H5v-2H1V7h2V4h3z"/><path fill="#98e3b7" d="M6 1h8v2h-4v2H6v3H3V4h3zM1 7h2v4H1z"/><path fill="#ffe090" d="M10 6h2v2h-2zm4 3h2v2h-2zm-9 1h2v2H5z"/></svg>江榕市<span> · 街坊日常</span></h1><small>实机录像　1.1</small></header>
+<video id="film" controls playsinline webkit-playsinline muted preload="metadata" poster="park.jpg" src="JR-Street.mp4" aria-label="槐树里实机演示"></video>
+<p id="fail" hidden>当前浏览器无法播放视频，可打开下方完整动图。</p>
+<div class="row"><small>01:29　720p　无声</small><a href="JR-Street.gif">看完整动图</a><a href="JR-Street.mp4" download>下载 MP4</a></div>
+<nav aria-label="跳转到片段">
+<button data-t="0"><time>00:00</time>妹妹来电与街头求助</button>
+<button data-t="11.05"><time>00:11</time>翻找旧物</button>
+<button data-t="23.65"><time>00:23</time>少了一枚车</button>
+<button data-t="38.5"><time>00:38</time>回收摊议价</button>
+<button data-t="54.4"><time>00:54</time>还棋子给陈伯</button>
+<button data-t="62.15"><time>01:02</time>公园象棋残局</button>
+<button data-t="71.6"><time>01:11</time>口才和魅力成长</button>
+<button data-t="76.85"><time>01:17</time>街坊与玩法工坊</button>
+</nav>
+<footer>本次演示固定了随机掉落，略过了部分赶路过程。</footer>
+</main>
+<script>
+const film=document.querySelector('video'), items=[...document.querySelectorAll('button')], fail=document.querySelector('#fail');
+function selected(){const active=items.filter(b=>Number(b.dataset.t)<=film.currentTime).pop();for(const b of items)b.setAttribute('aria-current',b===active?'true':'false')}
+for(const b of items)b.onclick=()=>{film.currentTime=Number(b.dataset.t);film.play().catch(()=>{if(film.error)fail.hidden=false});film.scrollIntoView({block:'nearest'});};
+film.ontimeupdate=selected;selected();film.onerror=()=>fail.hidden=false;if(film.error)fail.hidden=false;
+</script>
+</body></html>
