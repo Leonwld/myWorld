@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>江榕市 1.6.9 · 步行与骑行实录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#181725;color:#fff2d7;font:16px/1.65 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:22px 14px}header,footer{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{color:#fbc465;font-weight:650}small{color:#9ddbc9;letter-spacing:.08em}h1{font-size:clamp(23px,4vw,34px);margin:8px 0}
+video{background:#0c0c11;width:100%;aspect-ratio:16/9;display:block;border-radius:8px;margin-bottom:12px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0;gap:8px}
+button{background:#332f44;color:inherit;border:0;font:inherit;cursor:pointer;min-height:46px;border-radius:7px;padding:6px 3px;font-size:clamp(13px,2vw,16px)}
+button[aria-pressed=true]{background:#ffd179;color:#211823}time{font-variant-numeric:tabular-nums;display:block;font-size:12px;opacity:.85}
+p{line-height:1.65;font-size:14px;color:#c8c3ce;margin:11px 0}a{color:#93dfc6}
+table{border-collapse:collapse;width:100%;font-size:clamp(13px,2vw,16px);font-variant-numeric:tabular-nums}
+td,th{padding:9px 2px;text-align:right;border-bottom:1px solid #413c54}th:first-child{text-align:left}thead th{color:#ffd179}
+footer{font-size:15px;margin-top:20px;padding-bottom:env(safe-area-inset-bottom)}
+</style>
+<main>
+<header>江榕市 · 槐树里<small>GODOT　1.6.9</small></header>
+<h1>步行与骑行实录</h1>
+<p>01:05　·　1280 × 720　·　3,799 帧　·　静音</p>
+<video controls playsinline preload="metadata" poster="https://cdn.jsdelivr.net/gh/Leonwld/myWorld@105ff53dee0920ee5aac99948437ac08e52cdffc/JR-Live.png" src="https://cdn.jsdelivr.net/gh/Leonwld/myWorld@105ff53dee0920ee5aac99948437ac08e52cdffc/JR-Live.mp4"></video>
+<nav aria-label="路段与出行方式"><button data-i="0"><time>00:00</time>石井巷 · 步行</button><button data-i="1"><time>00:16</time>石井巷 · 骑车</button><button data-i="2"><time>00:25</time>槐溪北桥 · 步行</button><button data-i="3"><time>00:39</time>槐溪北桥 · 骑车</button><button data-i="4"><time>00:47</time>早市 · 步行</button><button data-i="5"><time>00:58</time>早市 · 骑车</button></nav>
+<p>云端 Godot 软件渲染，原速播放，保留真实帧间隔。统计包含起步、转弯和停车，排除片段之间的切换。</p>
+<table aria-label="录制帧率和帧间隔"><thead><tr><th>出行</th><th>平均 FPS</th><th>P95（毫秒）</th><th>最慢帧（毫秒）</th></tr></thead><tbody><tr><th scope='row'>步行</th><td>58.07</td><td>22.96</td><td>103.78</td></tr><tr><th scope='row'>骑车</th><td>58.94</td><td>21.55</td><td>112.04</td></tr></tbody></table>
+<p>各组汇总三段路的实际帧间隔。P95 表示 95% 的帧间隔不超过表中数值。</p>
+<footer><a href="https://cdn.jsdelivr.net/gh/Leonwld/myWorld@105ff53dee0920ee5aac99948437ac08e52cdffc/JR-Live.mp4">直接播放</a><a href="https://raw.githubusercontent.com/Leonwld/myWorld/105ff53dee0920ee5aac99948437ac08e52cdffc/JR-Live.mp4">下载 MP4</a><a href="https://cdn.jsdelivr.net/gh/Leonwld/myWorld@105ff53dee0920ee5aac99948437ac08e52cdffc/JR-Live.gif">全程动图</a></footer>
+</main>
+<script>
+const video=document.querySelector('video'), marks=[0.0, 15.85775, 25.179017, 38.6124, 46.638417, 58.092217], buttons=[...document.querySelectorAll('button')];
+function select(i){buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)))}
+buttons.forEach((b,k)=>{b.onclick=()=>{select(k);video.currentTime=marks[k];video.play().catch(()=>{})}});
+video.ontimeupdate=()=>{if(!video.seeking)select(Math.max(0,marks.filter(t=>t<=video.currentTime+.005).length-1))};
+select(0);
+</script></html>
